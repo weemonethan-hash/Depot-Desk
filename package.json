@@ -1,0 +1,24 @@
+{
+  "name": "depot-desk",
+  "version": "1.0.0-beta.1",
+  "description": "A desktop workspace for managing SteamTools files",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.depotdesk.app",
+    "productName": "Depot Desk",
+    "files": ["main.js", "preload.js", "lib/**/*", "ui/**/*", "assets/**/*", "package.json"],
+    "win": { "target": ["portable", "nsis"], "icon": "assets/icon.ico" },
+    "portable": { "artifactName": "Depot-Desk-Beta-1.0.exe" },
+    "nsis": { "artifactName": "Depot-Desk-Beta-1.0-Setup.exe" }
+  }
+}

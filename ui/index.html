@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com; frame-src https://steamdb.info; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Depot Desk Beta 1.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark"><img src="../assets/icon.png" alt=""></div><div><strong>Depot Desk</strong><small>STEAM WORKSPACE</small></div></div>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav>
+      <button class="nav active" data-page="workspace"><span data-icon="layers"></span> Add to Steam</button>
+      <button class="nav" data-page="imports"><span data-icon="upload"></span> Local files</button>
+      <button class="nav" data-page="settings"><span data-icon="settings"></span> Settings</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="connection"><span class="status-dot"></span><div><strong>Steam location</strong><small id="root-status">Checking…</small></div></div>
+      <div class="version">DEPOT DESK <span>BETA 1.0</span></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="crumb"><span data-icon="grid"></span> Workspace <span class="slash">/</span> <strong id="crumb-page">Add to Steam</strong></div><button class="icon-button" id="open-settings" title="Open settings" aria-label="Open settings"><span data-icon="settings"></span></button></header>
+    <section class="page" id="workspace-page">
+      <div class="page-heading"><div class="eyebrow"><span class="eyeline"></span> FILE WORKSPACE</div><h1>Add to Steam</h1><p>Select a game, find its files, and install them into your Steam folder.</p></div>
+      <div class="workspace-grid">
+        <div class="workflow">
+          <section class="card selection-card">
+            <div class="card-head"><div class="step">01</div><div><h2>Game selection</h2><p>Choose a game from SteamDB or enter its ID.</p></div></div>
+            <label for="appid">Steam App ID</label>
+            <div class="input-row"><input id="appid" inputmode="numeric" placeholder="e.g. 730" maxlength="10"><button id="find" class="primary"><span data-icon="search"></span> Find files</button></div>
+            <div class="selected-info" id="selected-info"><span data-icon="cursor"></span><span>No game selected yet</span></div>
+            <button class="source-chip" id="source-settings"><span data-icon="branch"></span><span id="source-label">GitHub source</span><span data-icon="arrow"></span></button>
+          </section>
+          <section class="card files-card">
+            <div class="card-head"><div class="step">02</div><div><h2>File review</h2><p>Review the files before installing.</p></div></div>
+            <div id="file-list" class="file-list"><div class="empty"><div class="empty-icon"><span data-icon="file"></span></div><strong>No files loaded</strong><span>Find a game or drop your own files below.</span></div></div>
+            <div class="card-footer"><span id="file-count">0 files selected</span><button id="install" class="primary" disabled><span data-icon="plus"></span> Add to Steam</button></div>
+          </section>
+          <button class="drop-zone" id="drop-zone"><span class="drop-icon" data-icon="upload"></span><span><strong>Drop Lua or manifest files</strong><small>or click to browse your computer</small></span></button>
+        </div>
+        <section class="browser-card">
+          <div class="browser-head"><div class="browser-title"><div class="db-icon">S<span>·</span></div><div><h2>SteamDB</h2><p>Game browser</p></div></div><button class="icon-button" id="external" title="Open SteamDB in browser" aria-label="Open SteamDB in browser"><span data-icon="external"></span></button></div>
+          <div class="browser-toolbar"><button class="icon-button" id="back" title="Back" aria-label="Back"><span data-icon="back"></span></button><button class="icon-button" id="forward" title="Forward" aria-label="Forward"><span data-icon="arrow"></span></button><button class="icon-button" id="home" title="Explorer home" aria-label="Explorer home"><span data-icon="home"></span></button><div class="address"><span data-icon="lock"></span><span id="address-text">steamdb.info</span></div></div>
+          <div id="browser-home" class="browser-home">
+            <div class="browser-intro"><div class="eyebrow">STEAMDB EXPLORER</div><h3>Find a game</h3><p>Search by name or App ID, then open its SteamDB page.</p></div>
+            <form id="db-search" class="db-search"><span data-icon="search"></span><input id="db-query" placeholder="Search games…" aria-label="Search games" autocomplete="off"><button type="submit" aria-label="Search games"><span data-icon="arrow"></span></button></form>
+            <div id="game-detail" class="game-detail" hidden></div>
+            <div id="search-section" hidden><div class="list-label">SEARCH RESULTS</div><div id="search-results" class="quick-games" aria-live="polite"></div></div>
+            <div id="quick-section"><div class="list-label">QUICK SELECT</div><div id="quick-games" class="quick-games"></div></div>
+          </div>
+          <div id="web-container" class="web-container" hidden></div>
+          <div class="browser-foot"><span class="status-dot"></span> SteamDB explorer <span class="foot-right">Game search via Steam</span></div>
+        </section>
+      </div>
+    </section>
+    <section class="page" id="imports-page" hidden>
+      <div class="page-heading"><div class="eyebrow"><span class="eyeline"></span> FILE WORKSPACE</div><h1>Local files</h1><p>Import Lua and manifest files from your computer.</p></div>
+      <div class="single-column"><button class="drop-zone large-drop" id="local-drop"><span class="drop-icon" data-icon="upload"></span><span><strong>Drop files here</strong><small>or click to browse your computer</small></span></button><section class="card files-card"><div class="card-head"><div class="step">01</div><div><h2>File review</h2><p>Only .lua and .manifest files are accepted.</p></div></div><div id="local-list" class="file-list"></div><div class="card-footer"><span id="local-count">0 files selected</span><button id="local-install" class="primary" disabled><span data-icon="plus"></span> Add to Steam</button></div></section></div>
+    </section>
+    <section class="page" id="settings-page" hidden>
+      <div class="page-heading"><div class="eyebrow"><span class="eyeline"></span> PREFERENCES</div><h1>Settings</h1><p>Configure your Steam installation and file source.</p></div>
+      <form id="settings-form" class="single-column">
+        <section class="card settings-card"><h2>Steam installation</h2><p>Choose the folder containing steam.exe.</p><label for="steam-root">Steam folder</label><div class="input-row"><input id="steam-root" placeholder="C:\\Program Files (x86)\\Steam"><button type="button" id="browse-root" class="secondary">Browse</button></div>
+          <label class="check-row"><input type="checkbox" id="overwrite"><span><strong>Replace existing files</strong><small>Back up files before replacing them.</small></span></label></section>
+        <section class="card settings-card"><h2>GitHub source</h2><p>Choose a preset or configure your own public repository.</p>
+          <label for="source-preset">Source preset</label><select id="source-preset"><option value="steamtools-games/ManifestHub3">ManifestHub3</option><option value="Steam-lua/ManifestHub">ManifestHub mirror</option><option value="custom">Custom repository</option></select>
+          <label for="repo" class="field-gap">Repository</label><div class="input-row"><input id="repo" placeholder="owner/repository"><button type="button" id="view-repo" class="secondary">View on GitHub <span data-icon="external"></span></button></div>
+          <label for="source-mode" class="field-gap">Repository layout</label><select id="source-mode"><option value="branch">One branch per App ID</option><option value="tree">Files in default branch</option></select>
+          <p class="hint">Preset branches may contain Lua files only. Available files depend on the repository. Review scripts from sources you trust.</p>
+        </section>
+        <div><button type="submit" class="primary"><span data-icon="check"></span> Save settings</button></div>
+      </form>
+    </section>
+  </main>
+  <dialog id="restart-dialog"><div class="dialog-icon" data-icon="refresh"></div><h2>Restart Steam?</h2><p>Your files have been added. Restart Steam to let it load the changes.</p><div class="dialog-actions"><button id="later" class="secondary">Later</button><button id="restart" class="primary">Restart Steam</button></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -22,6 +22,36 @@ function icon(name) {
 function paintIcons(root = document) {
   root.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
 }
+function setAppearance(theme, density) {
+  const themes = ['blue', 'violet', 'mint', 'amber'];
+  const densities = ['comfortable', 'compact'];
+  const selectedTheme = themes.includes(theme) ? theme : 'blue';
+  const selectedDensity = densities.includes(density) ? density : 'comfortable';
+  document.documentElement.dataset.theme = selectedTheme;
+  document.documentElement.dataset.density = selectedDensity;
+  document.querySelectorAll('[data-theme-option]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.themeOption === selectedTheme));
+  });
+  document.querySelectorAll('[data-density-option]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.densityOption === selectedDensity));
+  });
+  return { theme: selectedTheme, density: selectedDensity };
+}
+function setupAppearance() {
+  let appearance = setAppearance(localStorage.getItem('appearance-theme'), localStorage.getItem('appearance-density'));
+  document.querySelectorAll('[data-theme-option]').forEach(button => {
+    button.addEventListener('click', () => {
+      appearance = setAppearance(button.dataset.themeOption, appearance.density);
+      localStorage.setItem('appearance-theme', appearance.theme);
+    });
+  });
+  document.querySelectorAll('[data-density-option]').forEach(button => {
+    button.addEventListener('click', () => {
+      appearance = setAppearance(appearance.theme, button.dataset.densityOption);
+      localStorage.setItem('appearance-density', appearance.density);
+    });
+  });
+}
 const $ = id => document.getElementById(id);
 let page = 'workspace', settings = {}, workspaceFiles = [], localFiles = [], web = null, currentUrl = 'https://steamdb.info/', busy = false, toastTimer;
 let searchTimer, searchVersion = 0, chosenGame = null;
@@ -256,6 +286,7 @@ async function searchCatalog() {
 }
 function setup() {
   paintIcons();
+  setupAppearance();
   games.forEach(g => {
     const b = document.createElement('button');
     b.className = 'game'; b.dataset.id = g.id;

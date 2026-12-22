@@ -63,6 +63,20 @@
     <section class="page" id="settings-page" hidden>
       <div class="page-heading"><div class="eyebrow"><span class="eyeline"></span> PREFERENCES</div><h1>Settings</h1><p>Configure your Steam installation and file source.</p></div>
       <form id="settings-form" class="single-column">
+        <section class="card settings-card appearance-card"><h2>Appearance</h2><p>Personalize the workspace colors and spacing. These choices only affect how the app looks.</p>
+          <label>Accent color</label>
+          <div class="choice-grid theme-choices" role="group" aria-label="Accent color">
+            <button type="button" class="choice-button" data-theme-option="blue" aria-pressed="false"><span class="swatch swatch-blue"></span><span>Ocean</span></button>
+            <button type="button" class="choice-button" data-theme-option="violet" aria-pressed="false"><span class="swatch swatch-violet"></span><span>Violet</span></button>
+            <button type="button" class="choice-button" data-theme-option="mint" aria-pressed="false"><span class="swatch swatch-mint"></span><span>Mint</span></button>
+            <button type="button" class="choice-button" data-theme-option="amber" aria-pressed="false"><span class="swatch swatch-amber"></span><span>Amber</span></button>
+          </div>
+          <label class="field-gap">Workspace spacing</label>
+          <div class="choice-grid density-choices" role="group" aria-label="Workspace spacing">
+            <button type="button" class="choice-button" data-density-option="comfortable" aria-pressed="false"><strong class="density-preview comfortable-preview"><i></i><i></i><i></i></strong><span>Comfortable</span></button>
+            <button type="button" class="choice-button" data-density-option="compact" aria-pressed="false"><strong class="density-preview compact-preview"><i></i><i></i><i></i></strong><span>Compact</span></button>
+          </div>
+        </section>
         <section class="card settings-card"><h2>Steam installation</h2><p>Choose the folder containing steam.exe.</p><label for="steam-root">Steam folder</label><div class="input-row"><input id="steam-root" placeholder="C:\\Program Files (x86)\\Steam"><button type="button" id="browse-root" class="secondary">Browse</button></div>
           <label class="check-row"><input type="checkbox" id="overwrite"><span><strong>Replace existing files</strong><small>Back up files before replacing them.</small></span></label></section>
         <section class="card settings-card"><h2>GitHub source</h2><p>Choose a preset or configure your own public repository.</p>
